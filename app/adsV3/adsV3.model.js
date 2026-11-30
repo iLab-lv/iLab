@@ -40,7 +40,7 @@ export function getAdsV3TrustItems(locale, reviewsSummary = {}) {
 export function getAdsV3LocaleHref(currentHref, locale) {
   const url = new URL(currentHref, 'https://ilab.lv');
   url.searchParams.set('lang', locale === 'ru' ? 'lv' : 'ru');
-  return '/adsV3' + url.search + url.hash;
+  return url.pathname + url.search + url.hash;
 }
 
 export function getAdsV3Inquiry(params, services, locations) {

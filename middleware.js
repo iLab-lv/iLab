@@ -1,8 +1,15 @@
 import { NextResponse } from 'next/server';
 
+const ACTIVE_ADVERTISING_ROUTE = '/adsV3';
+const LOCAL_ADS_PREVIEWS = new Map([
+  ['1', '/ads'],
+  ['2', '/adsV2'],
+  ['3', '/adsV3'],
+]);
+
 export function middleware(req) {
   const rawHost = req.headers.get('host') || '';
-  const host = rawHost.split(':')[0].toLowerCase();
+  const host = rawHost.toLowerCase().replace(/:\d+$/, '');
   const pathname = req.nextUrl.pathname;
 
   const requestHeaders = new Headers(req.headers);
@@ -10,21 +17,22 @@ export function middleware(req) {
   // Let Service's SSR entrance honor the existing diagnostic switch before paint.
   requestHeaders.set('x-ilab-motion-off', req.nextUrl.searchParams.get('motion') === 'off' ? '1' : '0');
 
-  const isAdsPreview = req.nextUrl.searchParams.get('ads') === '1';
-
-  const isRigaHost = host === 'riga.ilab.lv' || isAdsPreview;
+  const isRigaHost = host === 'riga.ilab.lv';
+  const isLocalPreviewHost = ['localhost', '127.0.0.1', '[::1]'].includes(host);
+  const previewRoute = process.env.NODE_ENV === 'development' && isLocalPreviewHost
+    ? LOCAL_ADS_PREVIEWS.get(req.nextUrl.searchParams.get('ads')) : undefined;
+  const advertisingRoute = isRigaHost ? ACTIVE_ADVERTISING_ROUTE : previewRoute;
   // Presentation metadata for the shared root; routing decisions stay below.
-  requestHeaders.set('x-ilab-advertising', isRigaHost ? '1' : '0');
+  requestHeaders.set('x-ilab-advertising', advertisingRoute ? '1' : '0');
 
-  const isInternalAdsPath =
-    pathname === '/ads' || pathname.startsWith('/ads/');
+  const isInternalAdsPath = /^\/ads(?:V2|V3)?(?:\/|$)/.test(pathname);
 
   /*
     Important:
     This must be BEFORE isPublicAsset,
     because /robots.txt contains a dot.
   */
-  if (pathname === '/robots.txt' && isRigaHost) {
+  if (pathname === '/robots.txt' && advertisingRoute) {
     const url = req.nextUrl.clone();
 
     /*
@@ -59,9 +67,9 @@ export function middleware(req) {
     });
   }
 
-  if (isRigaHost) {
+  if (advertisingRoute) {
     const url = req.nextUrl.clone();
-    url.pathname = '/ads';
+    url.pathname = advertisingRoute;
 
     return NextResponse.rewrite(url, {
       request: {

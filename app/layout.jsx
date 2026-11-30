@@ -103,13 +103,15 @@ export default async function RootLayout({ children }) {
   const locale = getLocaleFromPathname(pathname);
   const advertising = headersList.get('x-ilab-advertising') === '1';
   const advertisingHost = (headersList.get('host') || '').split(':')[0].toLowerCase() === 'riga.ilab.lv';
+  const previewHost = process.env.NODE_ENV === 'development'
+    && /^(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(headersList.get('host') || '');
   const serviceTypography = usesServiceTypography(pathname, { advertising });
 
   return (
     <html lang={locale} className={inter.className}>
       <head>
         <Suspense fallback={serviceTypography ? null : <LegacyFontLinks />}>
-          <LegacyFontResources advertisingHost={advertisingHost} />
+          <LegacyFontResources advertisingHost={advertisingHost} previewHost={previewHost} />
         </Suspense>
       </head>
       <body>

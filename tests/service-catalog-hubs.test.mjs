@@ -43,6 +43,6 @@ test('protected advertising landing remains isolated from catalog hub code', asy
   ]);
 
   assert.match(middleware, /host === 'riga\.ilab\.lv'/);
-  assert.match(middleware, /url\.pathname = '\/ads'/);
+  assert.match(middleware, /ACTIVE_ADVERTISING_ROUTE = '\/adsV3'/);
   assert.doesNotMatch(adsPage + adsLayout, /catalog-hub|CatalogHero|CatalogHub/);
 });

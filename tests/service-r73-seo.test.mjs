@@ -88,7 +88,7 @@ test('branch and Terms types use supported vocabulary; JSON-LD script escaping a
   assert.match(await read('app/(site)/components/seo/JsonLd.jsx'), /JSON\.stringify\(data\)\.replace\(/);
   const middleware = await read('middleware.js');
   assert.match(middleware, /url.pathname = '\/ads-robots.txt'/);
-  assert.match(middleware, /url.pathname = '\/ads'/);
+  assert.match(middleware, /ACTIVE_ADVERTISING_ROUTE = '\/adsV3'/);
   assert.match(await read('app/adsV2/page.jsx'), /index: false/);
 });
 

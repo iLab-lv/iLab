@@ -11,7 +11,7 @@ import AdsV3 from './AdsV3';
 export async function generateMetadata({ searchParams }) {
   const locale = getAdsV3Locale((await searchParams)?.lang);
   const t = getAdsV3Content(locale);
-  const canonical = `https://ilab.lv/adsV3${locale === 'ru' ? '?lang=ru' : ''}`;
+  const canonical = `https://riga.ilab.lv/${locale === 'ru' ? '?lang=ru' : ''}`;
   const image = { url: getDefaultOgImage(locale), width: 1200, height: 630, alt: getDefaultOgImageAlt(locale) };
   return {
     title: t.metaTitle, description: t.metaDescription,
