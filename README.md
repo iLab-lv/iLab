@@ -20,6 +20,32 @@ You can start editing the page by modifying `app/page.js`. The page auto-updates
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Advertising landing
+
+The advertising hostname `riga.ilab.lv` always serves V3, regardless of the
+`ads` query parameter. Its route is configured by `ACTIVE_ADVERTISING_ROUTE`
+in `middleware.js`, separately from the local preview mapping.
+
+With `next dev` on `localhost`, `127.0.0.1`, or `[::1]`, use:
+
+- [V1](http://localhost:3000/?ads=1) — `app/ads/`
+- [V2](http://localhost:3000/?ads=2) — `app/adsV2/`
+- [V3](http://localhost:3000/?ads=3) — `app/adsV3/`
+
+Preview switching is disabled in production and on other hostnames.
+Unsupported values use normal website routing. Rewrites preserve the public
+URL and all query parameters, including campaign tracking and language.
+V2 and V3's language links retain the selected preview version. V1 currently
+has Latvian-only page assembly and no language switch; its content is unchanged.
+`?motion=off` disables V3's entrance and scroll motion runtime.
+
+All three versions remain in `app/ads/`, `app/adsV2/`, and `app/adsV3/`.
+Direct requests to these routes on the main domain return 404 unless the
+advertising preview is enabled. V3 retains `noindex, nofollow` metadata and
+uses the advertising hostname for its canonical and Open Graph URLs.
+Advertising robots requests still serve `public/ads-robots.txt`.
+The separate `/shop` proxy continues to bypass middleware.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

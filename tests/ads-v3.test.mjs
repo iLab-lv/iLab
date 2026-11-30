@@ -22,6 +22,21 @@ test('preview locale switching preserves campaign, form, selected issue and frag
   for (const unknown of [undefined, ['ru'], 'en', 'RU']) assert.equal(getAdsV3Locale(unknown), 'lv');
 });
 
+test('active advertising locale links retain the public path and campaign parameters', () => {
+  for (const href of [
+    'https://riga.ilab.lv/?gclid=test&utm_source=google#locations',
+    'http://localhost:3000/?ads=3&gclid=test&utm_source=google#locations',
+  ]) {
+    const url = new URL(getAdsV3LocaleHref(href, 'lv'), href);
+    assert.equal(url.pathname, '/');
+    assert.equal(url.searchParams.get('lang'), 'ru');
+    assert.equal(url.searchParams.get('gclid'), 'test');
+    assert.equal(url.searchParams.get('utm_source'), 'google');
+    assert.equal(url.searchParams.get('ads'), new URL(href).searchParams.get('ads'));
+    assert.equal(url.hash, '#locations');
+  }
+});
+
 test('inquiry context accepts only existing service and branch identities and supported form modes', () => {
   const services = [{ id: 'battery', title: 'Akumulatora maiņa' }];
   const locations = [{ id: 'spice' }];

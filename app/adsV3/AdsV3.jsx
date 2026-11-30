@@ -36,7 +36,8 @@ export default function AdsV3({ locale, locations, defaultHours, pinPositions, c
     let stop = () => {};
     const restart = () => {
       stop();
-      if (!media.matches) stop = startServiceMotion(motionRoot.current, { profile: 'ads-v3' });
+      const motionOff = new URLSearchParams(window.location.search).get('motion') === 'off';
+      if (!media.matches && !motionOff) stop = startServiceMotion(motionRoot.current, { profile: 'ads-v3' });
     };
     restart(); media.addEventListener('change', restart);
     return () => { stop(); media.removeEventListener('change', restart); };
