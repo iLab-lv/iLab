@@ -15,7 +15,6 @@ export async function generateMetadata({ searchParams }) {
   const image = { url: getDefaultOgImage(locale), width: 1200, height: 630, alt: getDefaultOgImageAlt(locale) };
   return {
     title: t.metaTitle, description: t.metaDescription,
-    robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
     alternates: { canonical },
     openGraph: { title: t.metaTitle, description: t.metaDescription, url: canonical, siteName: 'iLab', type: 'website', locale: locale === 'ru' ? 'ru_LV' : 'lv_LV', images: [image] },
     twitter: { card: 'summary_large_image', title: t.metaTitle, description: t.metaDescription, images: [{ url: image.url, alt: image.alt }] },

@@ -121,8 +121,10 @@ const report = { viewports: [], original: [], flows: [], regressions: [], errors
         const height = width === 390 ? 844 : width <= 360 ? 800 : 900;
         await page.setViewportSize({ width, height });
         await load('/adsV3?lang=' + locale);
-        assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex, nofollow/);
-        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://ilab.lv/adsV3' + (locale === 'ru' ? '?lang=ru' : ''));
+        for (const directive of await page.locator('meta[name="robots"], meta[name="googlebot"]').evaluateAll(tags => tags.map(tag => tag.content))) {
+          assert.doesNotMatch(directive, /noindex|nofollow|\bnone\b/i);
+        }
+        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://riga.ilab.lv/' + (locale === 'ru' ? '?lang=ru' : ''));
         assert.equal(await page.locator('html').getAttribute('lang'), locale);
         assert.equal(await page.locator('[data-ads-v3] [lang]').first().getAttribute('lang'), locale);
         assert.equal(await page.locator('main h1').count(), 1);
