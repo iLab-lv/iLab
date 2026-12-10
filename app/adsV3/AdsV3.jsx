@@ -133,7 +133,7 @@ export default function AdsV3({ locale, locations, defaultHours, pinPositions, c
         <Button glow leadingIcon={FaPhone} onClick={action('call', 'mobile_dock')} data-ads-v3-action="dock-call">{t.call}</Button>
       </nav>
       <nav className={`${s.dock} ${s.desktopDock}`} aria-label={t.desktopActions} data-ads-v3-dock="desktop">
-        <Button glow onClick={action('booking', 'desktop_dock')} data-ads-v3-action="dock-booking">{t.book}</Button>
+        <Button glow onClick={action('booking', 'desktop_dock')} data-ads-v3-action="dock-booking">{t.bottomCta}</Button>
         <Button glow variant="secondary" href={pricesHref} target="_self" onClick={() => trackAdsV3Cta('prices', 'desktop_dock', locale)} data-ads-v3-action="dock-prices">{t.priceCta}</Button>
       </nav>
     </div>
