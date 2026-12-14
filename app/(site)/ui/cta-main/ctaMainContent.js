@@ -5,9 +5,9 @@ export const CTA_MAIN_CONTENT = {
       ariaLabel: 'Sazināties ar iLab servisu',
     },
     booking: {
-      label: 'Pieteikt remontu',
+      label: 'Pieraksties remontam',
       href: '/pieraksties-remontam',
-      ariaLabel: 'Pierakstīties uz remontu',
+      ariaLabel: 'Pieraksties remontam',
     },
     prices: {
       label: 'Cenas',
@@ -29,7 +29,7 @@ export const CTA_MAIN_CONTENT = {
       ariaLabel: 'Связаться с сервисом iLab',
     },
     booking: {
-      label: 'Заявка на ремонт',
+      label: 'Записаться на ремонт',
       href: '/ru/zapisatsja-na-remont',
       ariaLabel: 'Записаться на ремонт',
     },

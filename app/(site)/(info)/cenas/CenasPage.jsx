@@ -172,7 +172,6 @@ export default function CenasPage({
             defaultBrand={defaultBrand}
             categorySlug="all"
             title={strings.pricelistTitle}
-            allModelsHref={locale === 'ru' ? '/ru' : '/'}
             cta={null}
             className={s.section}
             locale={locale}
