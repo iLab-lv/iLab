@@ -63,7 +63,7 @@ test('reordering preserves each original item metadata and duplicate source indi
 });
 
 test('API transaction targets only validated original ID; stale/malformed requests and auth are safe', async () => {
-  let data = fixture('page', 'contacts', 'lv'), writes = [], reads = [], authorized = true;
+  let data = fixture('page', 'contacts', 'lv'), writes = [], reads = [], revalidations = [], authorized = true;
   const revision = '123:456';
   const db = {
     collection: name => { assert.equal(name, 'faqGroups'); return { doc: id => ({ id }) }; },
@@ -77,6 +77,7 @@ test('API transaction targets only validated original ID; stale/malformed reques
     'firebase-admin': { __esModule: true, default: { firestore: { FieldValue: { serverTimestamp: () => 'new' } } } },
     '@/lib/firebaseAdmin': { db },
     '@/lib/auth/serviceAdminSession': { requireServiceAdminRequest: async () => authorized ? null : { status: 403 } },
+    '@/lib/cache/revalidateCatalog': { CACHE_TAGS: { FAQ: 'faq' }, revalidateCatalog: opts => revalidations.push(opts) },
     '@/lib/faq/faqIdentity': identity, '@/lib/faq/faqAdmin': helpers,
   });
   const post = body => route.POST({ json: async () => body });
@@ -88,7 +89,8 @@ test('API transaction targets only validated original ID; stale/malformed reques
       assert.equal((await post(loaded)).status, 200);
       assert.deepEqual(reads, [id]); assert.deepEqual(writes.map(x => x.id), [id]);
       assert.deepEqual(writes[0].update.items, data.items);
-      writes = []; reads = [];
+      assert.deepEqual(revalidations, [{ tags: ['faq'] }]);
+      writes = []; reads = []; revalidations = [];
     }
   }
   data = fixture('page', 'contacts', 'lv');
@@ -100,6 +102,7 @@ test('API transaction targets only validated original ID; stale/malformed reques
   authorized = false;
   assert.equal((await post(loaded)).status, 403);
   assert.deepEqual(writes, []);
+  assert.deepEqual(revalidations, []);
 });
 
 for (const alias of ['aHtml', 'answerHtml', 'a', 'answer']) {

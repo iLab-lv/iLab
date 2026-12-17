@@ -1,3 +1,4 @@
+import RootDocument, { ROOT_METADATA, ROOT_VIEWPORT } from '../_components/layout/RootDocument';
 import NavBar from '@ui/navbar/NavBar';
 import BottomBar from '@ui/bottombar/BottomBar';
 import Footer from '@ui/footer/Footer';
@@ -7,18 +8,22 @@ import { getSiteSettings } from '@/lib/siteSettings';
 import l from './Layout.module.scss';
 
 export const metadata = {
+  ...ROOT_METADATA,
   robots: {
     index: true,
     follow: true,
   },
 };
 
+export const viewport = ROOT_VIEWPORT;
+
 export default async function AdsLayout({ children }) {
   const siteSettings = await getSiteSettings();
   const socials = siteSettings?.socials || {};
 
   return (
-    <div className={l.adsRoot}>
+    <RootDocument locale="lv" includeLegacyFonts>
+      <div className={l.adsRoot}>
       <UiDialogsProvider siteSettings={siteSettings}>
         <a href="#main" className={l.skipLink}>
           Skip to content
@@ -43,5 +48,6 @@ export default async function AdsLayout({ children }) {
         />
       </UiDialogsProvider>
     </div>
+    </RootDocument>
   );
 }

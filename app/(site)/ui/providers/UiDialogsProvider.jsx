@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, Suspense, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -262,15 +262,26 @@ function DialogsProvider({
   );
 }
 
-function ContextualDialogsProvider(props) {
+function SearchParamsObserver({ onChange }) {
   const searchParams = useSearchParams();
-  return <DialogsProvider {...props} searchParams={searchParams} />;
+  useEffect(() => {
+    onChange(searchParams);
+  }, [searchParams, onChange]);
+  return null;
 }
 
 export function UiDialogsProvider(props) {
-  // Query context is confined to the dynamic Service shell; legacy landings
-  // retain their existing provider and rendering boundary.
-  return props.serviceRedesign ? <ContextualDialogsProvider {...props} /> : <DialogsProvider {...props} />;
+  const [searchParams, setSearchParams] = useState(null);
+  return (
+    <>
+      {props.serviceRedesign ? (
+        <Suspense fallback={null}>
+          <SearchParamsObserver onChange={setSearchParams} />
+        </Suspense>
+      ) : null}
+      <DialogsProvider {...props} searchParams={props.serviceRedesign ? searchParams : undefined} />
+    </>
+  );
 }
 
 export function useUiDialogs() {

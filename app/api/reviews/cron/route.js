@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import { db } from 'lib/firebaseAdmin';
 import { getPlaceBasics } from 'lib/googlePlaces';
 import { LOCATIONS } from '@data/site.config';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 
 function getCronSecretFromRequest(req) {
   // 1) Custom header we used for manual curl calls
@@ -54,6 +55,8 @@ export async function GET(req) {
           );
       })
     );
+
+    revalidateCatalog({ tags: [CACHE_TAGS.REVIEWS] });
 
     return NextResponse.json({ ok: true, at: nowIso });
   } catch (err) {

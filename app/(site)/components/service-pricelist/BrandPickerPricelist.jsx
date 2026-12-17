@@ -1,7 +1,7 @@
 // app/(site)/components/service-pricelist/BrandPickerPricelist.jsx
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
+import { Suspense, useMemo, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ServicePricelist from '@components/service-pricelist/ServicePricelist';
 import styles from './BrandPickerPricelist.module.scss';
@@ -23,6 +23,18 @@ function norm(v) {
   return String(v ?? '').toLowerCase().trim();
 }
 
+function BrandQueryObserver({ onQueryChange }) {
+  const sp = useSearchParams();
+  useEffect(() => {
+    onQueryChange({
+      brand: norm(sp.get('brand')),
+      model: sp.get('model') || null,
+      raw: sp.toString(),
+    });
+  }, [sp, onQueryChange]);
+  return null;
+}
+
 export default function BrandPickerPricelist({
   devices,
   brandOptions,
@@ -37,10 +49,9 @@ export default function BrandPickerPricelist({
   locale = 'lv',
 }) {
   const router = useRouter();
-  const sp = useSearchParams();
+  const [queryState, setQueryState] = useState({ brand: '', model: null, raw: '' });
 
   const initialBrand =
-    norm(sp.get('brand')) ||
     norm(defaultBrand) ||
     norm(brandOptions?.[0]?.slug) ||
     '';
@@ -61,7 +72,7 @@ export default function BrandPickerPricelist({
     [serviceIdsArr]
   );
 
-  const urlBrand = norm(sp.get('brand'));
+  const urlBrand = queryState.brand;
 
   useEffect(() => {
     if (urlBrand && urlBrand !== brand) {
@@ -71,18 +82,13 @@ export default function BrandPickerPricelist({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlBrand]);
 
-  useEffect(() => {
-    const cur = norm(sp.get('brand'));
-
-    if (!brand || cur === brand) return;
-
-    const params = new URLSearchParams(sp.toString());
-    params.set('brand', brand);
-
+  const handleSelectBrand = (slug) => {
+    setBrand(slug);
+    const params = new URLSearchParams(queryState.raw);
+    params.set('brand', slug);
+    params.delete('model');
     router.replace(`?${params.toString()}`, { scroll: false });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [brand]);
+  };
 
   const brandList = useMemo(() => {
     if (!brandOptions?.length) return null;
@@ -101,7 +107,7 @@ export default function BrandPickerPricelist({
               role="tab"
               aria-selected={active}
               className={`${styles.tab} ${active ? styles.active : ''}`}
-              onClick={() => setBrand(slug)}
+              onClick={() => handleSelectBrand(slug)}
             >
               {label}
             </button>
@@ -109,7 +115,7 @@ export default function BrandPickerPricelist({
         })}
       </div>
     );
-  }, [brand, brandOptions, locale]);
+  }, [brand, brandOptions, locale, queryState.raw]);
 
   const catKey = norm(categorySlug);
 
@@ -172,6 +178,10 @@ export default function BrandPickerPricelist({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <BrandQueryObserver onQueryChange={setQueryState} />
+      </Suspense>
+
       {brandList}
 
       <div style={{ marginTop: 8, marginBottom: 8 }}>
@@ -191,6 +201,7 @@ export default function BrandPickerPricelist({
         viewAllHref={allModelsHref}
         cta={cta}
         className={className}
+        selectedModel={queryState.model}
       />
     </>
   );

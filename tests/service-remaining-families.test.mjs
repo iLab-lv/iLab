@@ -31,9 +31,9 @@ test('Dyson and photo families use the approved editorial presentation', async (
 test('LV and RU route adapters retain production data, metadata, and structured data', async () => {
   const routes = [
     'app/(site)/(catalog)/dyson-remonts/page.jsx',
-    'app/(site)/ru/(catalog)/remont-dyson/page.jsx',
+    'app/(site-ru)/ru/(catalog)/remont-dyson/page.jsx',
     'app/(site)/(catalog)/fotoaparatu-remonts/page.jsx',
-    'app/(site)/ru/(catalog)/remont-fotoapparatov/page.jsx',
+    'app/(site-ru)/ru/(catalog)/remont-fotoapparatov/page.jsx',
   ];
 
   for (const source of await Promise.all(routes.map(read))) {

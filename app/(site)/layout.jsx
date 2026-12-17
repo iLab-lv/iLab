@@ -1,8 +1,7 @@
-import { headers } from 'next/headers';
-
 import { getSiteSettings } from '@/lib/siteSettings';
 import { getPageCtaCatalog } from '@/lib/navigation/getPageCtaCatalog';
 
+import RootDocument, { ROOT_METADATA, ROOT_VIEWPORT } from '../_components/layout/RootDocument';
 import StructuredData from './StructuredData';
 import ServiceMotion from './ServiceMotion';
 import motion from './ServiceMotion.module.scss';
@@ -18,46 +17,46 @@ import l from './Layout.module.scss';
 import foundation from './serviceFoundation.module.scss';
 import { preloadServiceFonts, serviceFontClassName } from './ServiceFontResources';
 
-function getLocaleFromPathname(pathname = '/') {
-  return pathname.startsWith('/ru') ? 'ru' : 'lv';
-}
+export const metadata = ROOT_METADATA;
+export const viewport = ROOT_VIEWPORT;
+export const revalidate = 3600;
 
-export default async function SiteLayout({ children }) {
+export async function SiteShellLayout({ locale = 'lv', children }) {
   preloadServiceFonts();
-  const [siteSettings, headersList, pageCtaCatalog] = await Promise.all([
+  const [siteSettings, pageCtaCatalog] = await Promise.all([
     getSiteSettings(),
-    headers(),
     getPageCtaCatalog(),
   ]);
 
-  const pathname =
-    headersList.get('x-pathname') ||
-    headersList.get('x-invoke-path') ||
-    '/';
-
-  const locale = getLocaleFromPathname(pathname);
   const serviceClassName = `${foundation.scope} ${serviceFontClassName}`;
+
   return (
-    <div className={`${l.siteRoot} ${serviceClassName} ${motion.scope} ${headlineEntrance.scope}`} data-service-redesign="" data-headline-motion-off={headersList.get('x-ilab-motion-off') === '1' ? '' : undefined}>
-      <StructuredData siteSettings={siteSettings} />
+    <RootDocument locale={locale} includeLegacyFonts={false}>
+      <div className={`${l.siteRoot} ${serviceClassName} ${motion.scope} ${headlineEntrance.scope}`} data-service-redesign="">
+        <StructuredData siteSettings={siteSettings} />
 
-      <UiDialogsProvider locale={locale} siteSettings={siteSettings} serviceRedesign serviceClassName={serviceClassName} pageCtaCatalog={pageCtaCatalog}>
-        <ServiceMotion />
-        <a href="#main" className={l.skipLink}>
-          {locale === 'ru' ? 'Перейти к содержанию' : 'Pāriet uz saturu'}
-        </a>
+        <UiDialogsProvider locale={locale} siteSettings={siteSettings} serviceRedesign serviceClassName={serviceClassName} pageCtaCatalog={pageCtaCatalog}>
+          <ServiceMotion />
+          <a href="#main" className={l.skipLink}>
+            {locale === 'ru' ? 'Перейти к содержанию' : 'Pāriet uz saturu'}
+          </a>
 
-        <NavBar locale={locale} pathname={pathname} adaptiveNavigation />
+          <NavBar locale={locale} adaptiveNavigation />
 
-        <BottomBar />
-        <NavigationRulers />
+          <BottomBar />
+          <NavigationRulers />
 
-        <main id="main">{children}</main>
+          <main id="main">{children}</main>
 
-        <Footer locale={locale} siteSettings={siteSettings} />
+          <Footer locale={locale} siteSettings={siteSettings} />
 
-        <CookieConsent locale={locale} />
-      </UiDialogsProvider>
-    </div>
+          <CookieConsent locale={locale} />
+        </UiDialogsProvider>
+      </div>
+    </RootDocument>
   );
+}
+
+export default async function SiteLayout({ children }) {
+  return <SiteShellLayout locale="lv">{children}</SiteShellLayout>;
 }

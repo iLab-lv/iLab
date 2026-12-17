@@ -155,7 +155,7 @@
     },
     {
       "id": "service_iphone-plates-remonts_ru",
-      "source": "app/(site)/ru/(catalog)/remont-iphone/(services)/remont-platy-iphone/page.jsx",
+      "source": "app/(site-ru)/ru/(catalog)/remont-iphone/(services)/remont-platy-iphone/page.jsx",
       "data": {
         "scopeType": "service",
         "scopeKey": "iphone-plates-remonts",

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import admin from 'firebase-admin';
 import { db } from '@/lib/firebaseAdmin';
 import { requireServiceAdminRequest } from '@/lib/auth/serviceAdminSession';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 
 function normalizeLocalized(value) {
   if (typeof value === 'string') {
@@ -138,6 +139,11 @@ export async function POST(req) {
 
       await batch.commit();
 
+      revalidateCatalog({
+        tags: [CACHE_TAGS.DEVICES, CACHE_TAGS.PRICING],
+        includeSitemap: true,
+      });
+
       return NextResponse.json({
         ok: true,
         id: slug,
@@ -157,6 +163,11 @@ export async function POST(req) {
       },
       { merge: true }
     );
+
+    revalidateCatalog({
+      tags: [CACHE_TAGS.DEVICES, CACHE_TAGS.PRICING],
+      includeSitemap: true,
+    });
 
     return NextResponse.json({ ok: true, id: slug });
   } catch (error) {
@@ -194,6 +205,11 @@ export async function DELETE(req) {
     }
 
     await ref.delete();
+
+    revalidateCatalog({
+      tags: [CACHE_TAGS.DEVICES, CACHE_TAGS.PRICING],
+      includeSitemap: true,
+    });
 
     return NextResponse.json({ ok: true, id: slug });
   } catch (error) {

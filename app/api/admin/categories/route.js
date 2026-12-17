@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import admin from 'firebase-admin';
 import { db } from '@/lib/firebaseAdmin';
 import { requireServiceAdminRequest } from '@/lib/auth/serviceAdminSession';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 
 function emptyLocalized() {
   return { lv: '', ru: '' };
@@ -193,6 +194,11 @@ export async function POST(req) {
       },
       { merge: true }
     );
+
+    revalidateCatalog({
+      tags: [CACHE_TAGS.CATEGORIES],
+      includeSitemap: true,
+    });
 
     return NextResponse.json({ ok: true, id: slug });
   } catch (error) {

@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 
 import Button from '../../components/button/Button';
@@ -22,11 +23,13 @@ function ServiceLocationPin(props) {
 export default function HeaderActions({
   items,
   locale,
-  pathname,
+  pathname: pathnameProp,
   showHeaderCtas,
   showNavigation,
   showShopSwitch = true,
 }) {
+  const hookPathname = usePathname();
+  const pathname = hookPathname || pathnameProp || '/';
   const cta = getCtaMainContent(locale);
   const [localMobileOpen, setLocalMobileOpen] = useState(false);
   const menuOpenerRef = useRef(null);

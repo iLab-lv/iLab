@@ -39,7 +39,7 @@ test('ruler SSR is deterministic and browser-independent, with localized control
 test('Service owns the default rulers; V3 explicitly reuses the controller with its own main and drawer state', async () => {
   const [layout, home, motion, ads, adsV2, lp, root] = await Promise.all([
     read('app/(site)/layout.jsx'), read('app/(site)/HomePage.jsx'), read('app/(site)/HomeMotion.jsx'),
-    read('app/ads/layout.jsx'), read('app/adsV2/layout.jsx'), read('app/(lp)/layout.jsx'), read('app/layout.jsx'),
+    read('app/ads/layout.jsx'), read('app/adsV2/layout.jsx'), read('app/(lp)/layout.jsx'), read('app/_components/layout/RootDocument.jsx'),
   ]);
   assert.equal((layout.match(/<NavigationRulers\s*\/>/g) || []).length, 1);
   for (const source of [home, motion, ads, adsV2, lp, root]) assert.doesNotMatch(source, /<NavigationRulers|<HomeMotion/);

@@ -160,12 +160,6 @@ async function getAllPricing(devices) {
   return pricing;
 }
 
-async function resolveSearchParams(searchParams) {
-  return searchParams && typeof searchParams.then === 'function'
-    ? await searchParams
-    : searchParams || {};
-}
-
 function buildBreadcrumbsLd(breadcrumbs = []) {
   return {
     '@context': 'https://schema.org',
@@ -207,10 +201,9 @@ function buildFaqLd(strings) {
   };
 }
 
-async function getCenasData(searchParams) {
+async function getCenasData() {
   const faq = await getFaqGroups([{ scopeType: 'page', scopeKey: 'cenas' }], locale);
   const resolvedLabels = { ...labels, faqTitle: faq.title, faqItems: faq.items };
-  const resolvedSearchParams = await resolveSearchParams(searchParams);
 
   const devices = await getPriceDevices(locale);
   const { brandOptions, defaultBrand } = getAllBrandOptions(devices);
@@ -227,19 +220,7 @@ async function getCenasData(searchParams) {
     })
   );
 
-  const brandFromUrl =
-    typeof resolvedSearchParams?.brand === 'string'
-      ? resolvedSearchParams.brand.toLowerCase().trim()
-      : '';
-
-  const isValidBrand = brandFromUrl
-    ? brandOptions.some(
-        (brand) =>
-          brand.slug === brandFromUrl || brand.brandSlug === brandFromUrl
-      )
-    : false;
-
-  const stableDefaultBrand = isValidBrand ? brandFromUrl : defaultBrand;
+  const stableDefaultBrand = defaultBrand;
 
   const breadcrumbs = [
     {
@@ -274,8 +255,10 @@ export async function generateMetadata() {
   return buildSeoMetadata(seo);
 }
 
-export default async function Page({ searchParams }) {
-  const data = await getCenasData(searchParams);
+export const revalidate = 3600;
+
+export default async function Page() {
+  const data = await getCenasData();
 
   return (
     <>

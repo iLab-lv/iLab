@@ -24,7 +24,11 @@ import { buildCategoryHref } from '@/lib/routes/routeI18n';
 
 import { toFaqRenderItems } from '@sections/faq/faq.helpers';
 
-export const revalidate = 0;
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 const locale = 'lv';
 

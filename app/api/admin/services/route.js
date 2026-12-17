@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { db } from '@/lib/firebaseAdmin';
 import { requireServiceAdminRequest } from '@/lib/auth/serviceAdminSession';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 
 function cleanId(value) {
   const id = String(value || '').trim();
@@ -67,6 +68,7 @@ export async function POST(request) {
         batch.set(db.collection('services').doc(docId), { order }, { merge: true });
       }
       await batch.commit();
+      revalidateCatalog({ tags: [CACHE_TAGS.SERVICES, CACHE_TAGS.PRICING] });
       return NextResponse.json({ ok: true });
     }
 
@@ -91,6 +93,7 @@ export async function POST(request) {
     }
 
     await ref.set(item, { merge: true });
+    revalidateCatalog({ tags: [CACHE_TAGS.SERVICES, CACHE_TAGS.PRICING] });
     return NextResponse.json({ ok: true, id: docId });
   } catch (error) {
     console.error('Services mutation failed:', error);
