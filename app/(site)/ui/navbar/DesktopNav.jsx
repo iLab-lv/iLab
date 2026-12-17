@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { getPriorityCount, moveItemsToMore } from './priorityNavigation';
 import { useUiDialogs } from '../providers/UiDialogsProvider';
@@ -8,7 +9,9 @@ import { useUiDialogs } from '../providers/UiDialogsProvider';
 import { hasChildren, isNavItemActive } from './navigation.helpers';
 import s from './NavBar.module.scss';
 
-export default function DesktopNav({ items, pathname, adaptive = false }) {
+export default function DesktopNav({ items, pathname: pathnameProp, adaptive = false }) {
+  const hookPathname = usePathname();
+  const pathname = hookPathname || pathnameProp || '/';
   const { serviceRedesign, locale } = useUiDialogs();
   const [openKey, setOpenKey] = useState(null);
   const navRef = useRef(null);

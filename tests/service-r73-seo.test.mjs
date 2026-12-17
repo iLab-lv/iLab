@@ -79,7 +79,7 @@ test('WebPage JSON-LD retains mainEntity and localized data, and breadcrumb JSON
 
 test('branch and Terms types use supported vocabulary; JSON-LD script escaping and Ads isolation remain', async () => {
   assert.doesNotMatch(await read('lib/seo/siteSchema.js'), /RepairService/);
-  for (const file of ['app/(site)/(info)/noteikumi/page.jsx', 'app/(site)/ru/(info)/pravila/page.jsx']) {
+  for (const file of ['app/(site)/(info)/noteikumi/page.jsx', 'app/(site-ru)/ru/(info)/pravila/page.jsx']) {
     const source = await read(file);
     assert.match(source, /'@type': 'WebPage'/);
     assert.doesNotMatch(source, /TermsOfService/);

@@ -27,9 +27,9 @@ test('all six locale route adapters retain dynamic data and add related models',
     'app/(site)/(catalog)/telefonu-remonts/[brand]/[device]/page.jsx',
     'app/(site)/(catalog)/plansetdatoru-remonts/[brand]/[device]/page.jsx',
     'app/(site)/(catalog)/datoru-remonts/[brand]/[device]/page.jsx',
-    'app/(site)/ru/(catalog)/remont-telefonov/[brand]/[device]/page.jsx',
-    'app/(site)/ru/(catalog)/remont-planshetov/[brand]/[device]/page.jsx',
-    'app/(site)/ru/(catalog)/remont-noutbukov/[brand]/[device]/page.jsx',
+    'app/(site-ru)/ru/(catalog)/remont-telefonov/[brand]/[device]/page.jsx',
+    'app/(site-ru)/ru/(catalog)/remont-planshetov/[brand]/[device]/page.jsx',
+    'app/(site-ru)/ru/(catalog)/remont-noutbukov/[brand]/[device]/page.jsx',
   ];
 
   for (const source of await Promise.all(routes.map(read))) {

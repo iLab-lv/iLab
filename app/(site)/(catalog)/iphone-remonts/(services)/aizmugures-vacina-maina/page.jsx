@@ -355,9 +355,10 @@ export async function generateMetadata() {
   return buildSeoMetadata(seo);
 }
 
-export default async function Page({ searchParams }) {
-  const resolvedSearchParams = await searchParams;
-  const selectedModel = resolvedSearchParams?.model;
+export const revalidate = 3600;
+
+export default async function Page() {
+  const selectedModel = null;
 
   const data = await getIphoneBackCoverServiceData({
     selectedModel,

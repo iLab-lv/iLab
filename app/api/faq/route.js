@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import admin from 'firebase-admin';
 import { db } from '@/lib/firebaseAdmin';
 import { requireServiceAdminRequest } from '@/lib/auth/serviceAdminSession';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 import { validateFaqIdentity } from '@/lib/faq/faqIdentity';
 import { toFaqAdminGroup, prepareFaqAdminUpdate, getFaqAdminRevision } from '@/lib/faq/faqAdmin';
 
@@ -67,6 +68,8 @@ export async function POST(req) {
       }
       transaction.update(ref, { ...update, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
     });
+
+    revalidateCatalog({ tags: [CACHE_TAGS.FAQ] });
 
     return NextResponse.json({ ok: true, id: docId });
   } catch (error) {

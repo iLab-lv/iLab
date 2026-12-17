@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ServicePricelist from '@sections/service-pricelist/ServicePricelist';
 import styles from './BrandPickerPricelist.module.scss';
@@ -22,6 +22,18 @@ function getStrings(locale = 'lv') {
   };
 }
 
+function BrandQueryObserver({ onQueryChange }) {
+  const sp = useSearchParams();
+  useEffect(() => {
+    onQueryChange({
+      brand: norm(sp.get('brand')),
+      model: sp.get('model') || null,
+      raw: sp.toString(),
+    });
+  }, [sp, onQueryChange]);
+  return null;
+}
+
 export default function BrandPickerPricelist({
   devices,
   pricing = {},
@@ -38,10 +50,10 @@ export default function BrandPickerPricelist({
   locale = 'lv',
 }) {
   const router = useRouter();
-  const sp = useSearchParams();
+  const [queryState, setQueryState] = useState({ brand: '', model: null, raw: '' });
   const strings = getStrings(locale);
 
-  const requestedBrand = norm(sp.get('brand'));
+  const requestedBrand = queryState.brand;
   const activeBrand = brandOptions?.some(brand => norm(brand.slug) === requestedBrand)
     ? requestedBrand : norm(defaultBrand) || norm(brandOptions?.[0]?.slug) || '';
 
@@ -68,9 +80,10 @@ export default function BrandPickerPricelist({
               aria-selected={active}
               className={`${styles.tab} ${active ? styles.active : ''}`}
               onClick={() => {
-                const params = new URLSearchParams(sp.toString());
+                const params = new URLSearchParams(queryState.raw);
                 params.set('brand', slug);
                 params.delete('model');
+                setQueryState({ brand: slug, model: null, raw: params.toString() });
                 router.replace(`?${params.toString()}`, { scroll: false });
               }}
             >
@@ -80,7 +93,7 @@ export default function BrandPickerPricelist({
         })}
       </div>
     );
-  }, [activeBrand, brandOptions, router, sp, strings.brandPickerLabel]);
+  }, [activeBrand, brandOptions, queryState.raw, router, strings.brandPickerLabel]);
 
   const catKey = norm(categorySlug);
 
@@ -123,6 +136,10 @@ export default function BrandPickerPricelist({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <BrandQueryObserver onQueryChange={setQueryState} />
+      </Suspense>
+
       {brandList}
 
       <ServicePricelist
@@ -138,7 +155,7 @@ export default function BrandPickerPricelist({
         cta={cta}
         className={className}
         locale={locale}
-        selectedModel={sp.get('model')}
+        selectedModel={queryState.model}
       />
     </>
   );

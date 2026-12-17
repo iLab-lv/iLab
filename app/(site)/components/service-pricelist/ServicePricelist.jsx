@@ -1,7 +1,8 @@
 // app/(site)/components/service-pricelist/ServicePricelist.jsx
 'use client';
 
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { Suspense, useMemo, useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import s from './ServicePricelist.module.scss';
@@ -39,6 +40,14 @@ function getServiceLabel(id) {
   return String(id || '').replace(/-/g, ' ') || 'Remonta cena';
 }
 
+function ModelQueryObserver({ onModelChange }) {
+  const sp = useSearchParams();
+  useEffect(() => {
+    onModelChange(sp.get('model') || null);
+  }, [sp, onModelChange]);
+  return null;
+}
+
 export default function ServicePricelist({
   devices = [],
   pricing = {},
@@ -53,8 +62,11 @@ export default function ServicePricelist({
   seriesExtractor,
   className,
   locale = 'lv',
+  selectedModel: selectedModelProp = null,
 }) {
   const anchorRef = useRef(null);
+  const [queryModel, setQueryModel] = useState(null);
+  const selectedModel = selectedModelProp || queryModel;
   const strings = locale === 'ru'
     ? { request: 'по запросу', price: 'Цена ремонта', other: 'Другие модели', empty: 'Для этого бренда пока нет добавленных моделей.', all: 'Смотреть все модели', from: 'от' }
     : { request: 'pēc pieprasījuma', price: 'Remonta cena', other: 'Citi modeļi', empty: 'Šim zīmolam pašlaik nav pievienotu modeļu.', all: 'Skatīt visus modeļus', from: 'no' };
@@ -108,13 +120,28 @@ export default function ServicePricelist({
   }, [devices, brandSlug, categorySlug, seriesExtractor, strings.other]);
 
   // ----- state -----
-  const [expandedSeries, setExpandedSeries] = useState(() => groups[0]?.label || null);
-  const [activeSlug, setActiveSlug] = useState(() => groups[0]?.items?.[0]?.slug || null);
+  const firstSlug = groups[0]?.items?.[0]?.slug || null;
+  const initialSlug =
+    selectedModel && groups.flatMap((g) => g.items).some((d) => d.slug === selectedModel)
+      ? selectedModel
+      : firstSlug;
+
+  const [expandedSeries, setExpandedSeries] = useState(() => {
+    if (!initialSlug) return groups[0]?.label || null;
+    const group = groups.find((g) => g.items.some((d) => d.slug === initialSlug));
+    return group?.label || groups[0]?.label || null;
+  });
+  const [activeSlug, setActiveSlug] = useState(initialSlug);
 
   useEffect(() => {
-    setExpandedSeries(groups[0]?.label || null);
-    setActiveSlug(groups[0]?.items?.[0]?.slug || null);
-  }, [groups]);
+    const nextInitial =
+      selectedModel && groups.flatMap((g) => g.items).some((d) => d.slug === selectedModel)
+        ? selectedModel
+        : groups[0]?.items?.[0]?.slug || null;
+    const nextGroup = groups.find((g) => g.items.some((d) => d.slug === nextInitial));
+    setExpandedSeries(nextGroup?.label || groups[0]?.label || null);
+    setActiveSlug(nextInitial);
+  }, [groups, selectedModel]);
 
   // Find active device
   const activeDevice = useMemo(
@@ -207,6 +234,9 @@ export default function ServicePricelist({
 
   return (
     <section className={`${s.section} ${className || ''}`} aria-labelledby="sp-title">
+      <Suspense fallback={null}>
+        <ModelQueryObserver onModelChange={setQueryModel} />
+      </Suspense>
       <div className={s.container}>
         <header className={s.header}>
           <h2 id="sp-title" className={s.sectionTitle}>

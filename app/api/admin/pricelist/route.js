@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 import { db } from '@/lib/firebaseAdmin';
 import { requireServiceAdminRequest } from '@/lib/auth/serviceAdminSession';
+import { CACHE_TAGS, revalidateCatalog } from '@/lib/cache/revalidateCatalog';
 
 const CURRENCY = 'EUR';
 const CHUNK_SIZE = 300;
@@ -89,6 +90,8 @@ export async function POST(request) {
       }
       await batch.commit();
     }
+
+    revalidateCatalog({ tags: [CACHE_TAGS.PRICING] });
 
     return NextResponse.json({ ok: true });
   } catch (error) {

@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState, useRef, useEffect } from 'react';
+import { Suspense, useMemo, useState, useRef, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import s from './ServicePricelist.module.scss';
@@ -74,6 +75,14 @@ function resolveImageSrc(d) {
   return raw || PLACEHOLDER;
 }
 
+function ModelQueryObserver({ onModelChange }) {
+  const sp = useSearchParams();
+  useEffect(() => {
+    onModelChange(sp.get('model') || null);
+  }, [sp, onModelChange]);
+  return null;
+}
+
 export default function ServicePricelist({
   devices = [],
   pricing = {},
@@ -89,9 +98,11 @@ export default function ServicePricelist({
   className,
   variant = 'default',
   locale = 'lv',
-  selectedModel = null,
+  selectedModel: selectedModelProp = null,
 }) {
   const anchorRef = useRef(null);
+  const [queryModel, setQueryModel] = useState(null);
+  const selectedModel = selectedModelProp || queryModel;
   const strings = getStrings(locale);
 
   const normalizedServiceIds = useMemo(
@@ -282,6 +293,9 @@ export default function ServicePricelist({
       className={`${s.section} ${['iphone-screen', 'iphone-battery', 'iphone-back-cover'].includes(variant) ? s.iphoneScreen : ''} ${className || ''}`}
       aria-labelledby="sp-title"
     >
+      <Suspense fallback={null}>
+        <ModelQueryObserver onModelChange={setQueryModel} />
+      </Suspense>
       <div className={s.container}>
         <header className={s.header}>
           <h2 id="sp-title" className={s.sectionTitle}>
