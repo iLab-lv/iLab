@@ -234,7 +234,7 @@
   .actionsCluster { gap: 8px; }
   .shopSwitch { width: 44px; justify-content: center; padding: 0; }
   .switchLabel { display: none; }
-  .language :global(button) { width: 40px; padding-inline: 0; }
+  .language :global(a), .language :global(button) { width: 40px; padding-inline: 0; }
   .ctasTabletDesktop > :first-child { display: none; }
   .iconBtn { display: inline-grid; }
 }
@@ -253,7 +253,7 @@
   .switchTrack { width: 30px; height: 16px; }
   .switchTrack span { width: 10px; height: 10px; }
   .shopSwitch:hover .switchTrack span, .shopSwitch:focus-visible .switchTrack span { transform: translateX(14px); }
-  .language :global(button) { width: 40px; height: 44px; padding: 0; border: 0; border-left: 1px solid #1c242b; border-radius: 0; background: transparent; }
+  .language :global(a), .language :global(button) { width: 40px; height: 44px; padding: 0; border: 0; border-left: 1px solid #1c242b; border-radius: 0; background: transparent; }
   .mobilePrices { display: none; }
   .mobileMenu { inset: calc(72px + env(safe-area-inset-top)) 0 0; }
 }
@@ -302,7 +302,7 @@
   .shopSwitch { width: auto; height: 44px; padding-inline: 16px; font-weight: 500; line-height: 1; font-variation-settings: 'SHRP' 60; }
   .switchLabel { display: inline; }
   .contactHeader { border-color: rgba(71, 198, 226, .35) !important; }
-  .language :global(button) {
+  .language :global(a), .language :global(button) {
     width: auto;
     height: 36px;
     padding-inline: 10px;
@@ -336,7 +336,7 @@
     .mobileShopSwitch .switchTrack span { width: 10px; height: 10px; }
     .mobileShopSwitch:hover .switchTrack span, .mobileShopSwitch:focus-visible .switchTrack span { transform: translateX(14px); }
     .iconBtn { display: inline-grid; order: -1; }
-    .language :global(button) { min-width: 40px; height: 36px; padding-inline: 8px; border-left: 0; }
+    .language :global(a), .language :global(button) { min-width: 40px; height: 36px; padding-inline: 8px; border-left: 0; }
   }
   @media (min-width: 768px) and (max-width: 1023px) { .container { padding-inline: 32px; } }
   @media (min-width: 1024px) and (max-width: 1439px) {
