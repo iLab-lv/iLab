@@ -3,8 +3,11 @@ import { getReviewsSummary } from '@/lib/reviews/getReviewsSummary';
 import { getServiceReviewPlaces, getReviewsCopy } from './serviceReviews.model';
 import s from './HeroReviewsBadge.module.scss';
 
-export function ReviewsBadge({ locale = 'lv', reviewsSummary, locations = [], className = '' }) {
-  const places = getServiceReviewPlaces(reviewsSummary, locale);
+export function ReviewsBadge({ locale = 'lv', reviewsSummary, locations = [], locationKey, className = '' }) {
+  const allPlaces = getServiceReviewPlaces(reviewsSummary, locale);
+  const places = locationKey
+    ? allPlaces.filter((place) => place.key === locationKey)
+    : allPlaces;
   // Match the Reviews section's empty-data gate; never create a dead page anchor.
   if (!places.length) return null;
   const numberLocale = locale === 'ru' ? 'ru-RU' : 'lv-LV';

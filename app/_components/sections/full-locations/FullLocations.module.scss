@@ -16,12 +16,36 @@
   h2 { max-width: none; color: var(--service-ink); font-size: clamp(30px,3vw,44px); line-height: 1.04; letter-spacing: -.03em; font-weight: 600; font-variation-settings: 'SHRP' 100; }
   p { color: var(--service-ink-2); font-size: 20px; line-height: 1.45; }
 }
+&[data-single-location='true'] .heading { align-items: start; margin-bottom: clamp(44px, 5vw, 64px); }
 .grid { display: grid; gap: 0; overflow: hidden; background: var(--service-paper-2); }
 .panel { position: relative; z-index: 2; min-width: 0; padding: 32px clamp(20px,3.3vw,48px); }
 .tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; border-bottom: 1px solid var(--service-counter-hairline);
   button { min-width: 0; min-height: 64px; padding: 0 0 16px; color: var(--service-ink-3); border: 0; background: transparent; text-align: left; font-size: clamp(18px,1.7vw,24px); overflow-wrap: anywhere; }
   button.selected { color: var(--service-ink); border-bottom: 2px solid var(--service-signal); box-shadow: var(--service-glow-focus-line); }
   button:hover { color: var(--service-signal); }
+}
+.singleHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--service-counter-hairline);
+
+  h3 {
+    margin: 0;
+    color: var(--service-ink);
+    font: 600 clamp(22px, 2vw, 28px)/1.15 var(--service-font);
+    font-variation-settings: 'SHRP' 100;
+    letter-spacing: -.025em;
+  }
+}
+.coords {
+  color: var(--service-ink-3);
+  font: 400 12px/1.5 var(--service-mono);
+  letter-spacing: .06em;
+  font-variant-numeric: tabular-nums;
 }
 .details { display: grid; gap: 16px; padding-top: 24px; min-width: 0; }
 .address { display: grid; gap: 6px; min-width: 0; address { color: var(--service-ink); font-size: 18px; font-style: normal; line-height: 1.5; } }
@@ -51,4 +75,21 @@
 @media (max-width:420px) { .tabs { gap: 16px; } }
 
 .support p { color: inherit; font: inherit; }
+.branchPageRow { margin-top: 12px !important; }
+.branchPageLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--service-ink) !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline !important;
+  text-decoration-color: var(--service-hairline) !important;
+  text-underline-offset: 4px;
+
+  &:hover {
+    color: var(--service-signal) !important;
+    text-decoration-color: var(--service-signal) !important;
+  }
+}
 }

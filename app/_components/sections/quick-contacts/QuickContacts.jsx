@@ -1,7 +1,8 @@
 'use client';
+import Link from 'next/link';
 import { useUiDialogs } from '@/app/(site)/ui/providers/UiDialogsProvider';
 import ContactActions, { ContactDirections } from '../contact-actions/ContactActions';
-import { getAvailability, locationLinks } from '../full-locations/locationState';
+import { getAvailability, getBranchPath, locationLinks } from '../full-locations/locationState';
 import useLocationClock from '../full-locations/useLocationClock';
 import { getFullLocationsContent } from '../full-locations/fullLocations.content';
 import s from './QuickContacts.module.scss';
@@ -15,9 +16,11 @@ export default function QuickContacts({ id = 'quick-contacts', locale = 'lv', lo
     <div className={s.strip}>{locations.map((location, index) => {
       const state = getAvailability(location, defaultHours, now, locale);
       const links = locationLinks(location);
+      const branchPath = getBranchPath(location.id, locale);
       const lat = location.geo?.lat ?? location.lat, lng = location.geo?.lng ?? location.lng;
       return <article key={location.id} data-contact-location={location.id}>
-        <p className={s.branchHead}><span>{String(index + 1).padStart(2,'0')}</span><strong>{location.label}</strong>
+        <p className={s.branchHead}><span>{String(index + 1).padStart(2,'0')}</span>
+          {branchPath ? <Link className={s.branchLink} href={branchPath}><strong>{location.label}</strong></Link> : <strong>{location.label}</strong>}
           <small>{locale === 'ru' ? 'Сервисный центр iLab' : 'iLab servisa centrs'}</small>
           {typeof lat === 'number' && typeof lng === 'number' && <small>{Math.abs(lat).toFixed(4)}° {lat >= 0 ? 'N' : 'S'} · {Math.abs(lng).toFixed(4)}° {lng >= 0 ? 'E' : 'W'}</small>}
         </p>

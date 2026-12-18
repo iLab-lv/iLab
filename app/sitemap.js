@@ -131,7 +131,14 @@ function buildInfoEntries() {
     createPairedEntries({
       lvPath: localizedInfoPath(key, 'lv'),
       ruPath: localizedInfoPath(key, 'ru'),
-      priority: key === 'kontakti' || key === 'booking' || key === 'cenas' ? 0.7 : 0.5,
+      priority:
+        key === 'kontakti' ||
+        key === 'domina-shopping' ||
+        key === 'spice-life' ||
+        key === 'booking' ||
+        key === 'cenas'
+          ? 0.7
+          : 0.5,
     })
   );
 }

@@ -296,8 +296,21 @@ export function getBusinessFacts(siteSettings = {}, strings) {
 }
 
 function InternalServiceLinks({ locale, strings }) {
+  const dominaPath = localizedInfoPath('domina-shopping', locale);
+  const spicePath = localizedInfoPath('spice-life', locale);
+  const branchIntro =
+    locale === 'ru'
+      ? 'Подробнее о каждом филиале, парковке, часах работы и отзывах:'
+      : 'Vairāk par katru filiāli, stāvvietu, darba laiku un atsauksmēm:';
+
   return (
     <div className={s.copyStack}>
+      <p className={s.paragraph}>
+        {branchIntro}{' '}
+        <Link href={dominaPath}>T/C Domina Shopping</Link> {strings.and}{' '}
+        <Link href={spicePath}>T/C Spice Life</Link>.
+      </p>
+
       <p className={s.paragraph}>{strings.servicesIntro}</p>
 
       <p className={s.paragraph}>
