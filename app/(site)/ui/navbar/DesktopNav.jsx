@@ -15,9 +15,9 @@ export default function DesktopNav({ items, pathname: pathnameProp, adaptive = f
   const { serviceRedesign, locale } = useUiDialogs();
   const [openKey, setOpenKey] = useState(null);
   const navRef = useRef(null);
-  const [visibleCount, setVisibleCount] = useState(0);
   const regularItems = items.filter((item) => item.key !== 'more');
   const moreItem = items.find((item) => item.key === 'more');
+  const [visibleCount, setVisibleCount] = useState(regularItems.length);
 
   useLayoutEffect(() => {
     if (!adaptive || !moreItem) return;
@@ -25,6 +25,7 @@ export default function DesktopNav({ items, pathname: pathnameProp, adaptive = f
     let frame;
     let disposed = false;
     const measure = () => {
+      if (!nav || nav.clientWidth <= 0) return;
       const widths = [...nav.children].map((element) => element.getBoundingClientRect().width);
       const style = getComputedStyle(nav);
       const available = nav.clientWidth - parseFloat(style.paddingLeft || 0) - parseFloat(style.paddingRight || 0);
