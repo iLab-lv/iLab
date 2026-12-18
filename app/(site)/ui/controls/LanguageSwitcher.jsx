@@ -4,12 +4,11 @@ import { usePathname, useRouter } from 'next/navigation';
 
 import s from './LanguageSwitcher.module.scss';
 import { ROUTE_TRANSLATIONS } from '@/lib/routes/routeTranslations';
-import { getNavLocaleFromPathname } from '../navbar/navigation.helpers';
+import { getNavLocaleFromPathname, normalizePathname } from '../navbar/navigation.helpers';
 import { useUiDialogs } from '../providers/UiDialogsProvider';
 
 function stripTrailingSlash(pathname) {
-  if (!pathname || pathname === '/') return '/';
-  return pathname.replace(/\/$/, '');
+  return normalizePathname(pathname);
 }
 
 function buildSegmentMaps() {
@@ -95,7 +94,7 @@ export function getLocalizedPath(pathname, nextLocale) {
 
 export default function LanguageSwitcher({ onChange }) {
   const { serviceRedesign } = useUiDialogs();
-  const pathname = usePathname() || '/';
+  const pathname = normalizePathname(usePathname() || '/');
   const router = useRouter();
 
   const currentLocale = getNavLocaleFromPathname(pathname);
