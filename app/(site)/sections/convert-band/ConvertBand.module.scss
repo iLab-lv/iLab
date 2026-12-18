@@ -25,6 +25,38 @@
 .ctaRow {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: $space-md;
   flex-wrap: wrap; /* nice on small screens */
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--service-ink, $color-text);
+  font-size: var(--service-body-size, 1rem);
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--service-hairline, rgba(255, 255, 255, 0.35));
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--service-signal, #47c6e2);
+    text-decoration-color: var(--service-signal, #47c6e2);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--service-signal, #47c6e2);
+    outline-offset: 4px;
+  }
 }

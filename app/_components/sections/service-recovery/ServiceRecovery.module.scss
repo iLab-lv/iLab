@@ -87,7 +87,8 @@
 .genericClosing > section > div, .genericClosing > section > section > div { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--service-gutter); align-items: end; }
 .genericClosing > section > div > div { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 0; border: 0; background: none; }
 .genericClosing h2 { text-align: left; }
-.genericClosing a { padding: 12px 24px; border-radius: 0; box-shadow: none; }
+.genericClosing a:first-child { padding: 0 24px; min-height: 52px; border-radius: 0; }
+.genericClosing a:last-child:not(:first-child) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
 .waterEmergency > section > div, .waterTechnical > section > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px var(--service-gutter); }
 .waterEmergency header, .waterTechnical header { grid-column: 1; margin: 0; }
 .waterEmergency > section > div > div { grid-column: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }

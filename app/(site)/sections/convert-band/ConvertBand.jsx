@@ -1,5 +1,6 @@
 // app/(site)/sections/home/ConvertBand.jsx
 
+import Link from 'next/link';
 import s from './ConvertBand.module.scss';
 import Button from '@components/button/Button';
 import { getConvertBandContent } from './convertBandContent';
@@ -21,9 +22,9 @@ export default function ConvertBand({
             {content.primary.label}
           </Button>
 
-          <Button glow variant={content.secondary.variant} size="md" href={content.secondary.href}>
+          <Link href={content.secondary.href} className={s.textLink}>
             {content.secondary.label}
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

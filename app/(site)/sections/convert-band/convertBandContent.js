@@ -7,12 +7,12 @@ const CONVERT_BAND_CONTENT = {
       primary: {
         label: 'Sazināties ar tehniķi',
         href: '/kontakti',
-        variant: 'secondary',
+        variant: 'primary',
       },
       secondary: {
         label: 'Pieraksties uz remontu',
         href: '/pieraksties-remontam',
-        variant: 'primary',
+        variant: 'text',
       },
     },
   },
@@ -23,12 +23,12 @@ const CONVERT_BAND_CONTENT = {
       primary: {
         label: 'Связаться с техником',
         href: '/ru/kontakty',
-        variant: 'secondary',
+        variant: 'primary',
       },
       secondary: {
         label: 'Записаться на ремонт',
         href: '/ru/zapisatsja-na-remont',
-        variant: 'primary',
+        variant: 'text',
       },
     },
   },
