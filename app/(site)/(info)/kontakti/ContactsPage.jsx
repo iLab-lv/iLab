@@ -5,6 +5,7 @@ import InfoHero from '@/_components/sections/service-recovery/InfoHero';
 import ServiceRecovery, { ServiceBlock } from '@/_components/sections/service-recovery/ServiceRecovery';
 import recovery from '@/_components/sections/service-recovery/RemainingPages.module.scss';
 import FullLocations from '@/_components/sections/full-locations/FullLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import { getLocationsContent } from '@sections/locations/locations.i18n';
 import Faq from '@/_components/sections/faq/ServiceFaq';
 import ConvertBand from '@sections/convert-band/ConvertBand';
@@ -403,6 +404,8 @@ export default function ContactsPage({
       <div id="locations">
         <FullLocations id="contacts-branches" title={getLocationsContent(locale).title} subtitle={strings.contactIntro} locale={locale} locations={siteSettings?.locations || []} pinPositions={siteSettings?.pinPositions || {}} defaultHours={siteSettings?.hours || []} />
       </div>
+
+      <ParcelDelivery id="contacts-delivery" locale={locale} />
 
       <section className={s.section} aria-labelledby="contacts-info-h2">
         <div className={s.container}>

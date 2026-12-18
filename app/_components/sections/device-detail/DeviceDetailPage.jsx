@@ -1,4 +1,5 @@
 import QuickContactsSection from '@/_components/sections/quick-contacts/QuickContactsSection';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import ModelHero from './ModelHero';
 import ModelServices from './ModelServices';
 import RelatedModels from '@/_components/sections/related-models/RelatedModels';
@@ -45,6 +46,13 @@ export default function DeviceDetailPage({
         <Faq id={faqId} title={faqTitle} items={faqItems} locale={locale} />
       </div>}
       <QuickContactsSection locale={locale} />
+
+      <ParcelDelivery
+        id="model-delivery"
+        locale={locale}
+        variant="compact"
+        deviceName={modelName || headerTitle}
+      />
 
       <div className={`${skin.block} ${skin.closing} ${modelSkin.genericClosing}`}><ConvertBand locale={locale} /></div>
     </div>

@@ -1,4 +1,5 @@
 import FullLocations from '@/_components/sections/full-locations/FullLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts';
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import Faq from '@/_components/sections/faq/ServiceFaq';
@@ -138,6 +139,7 @@ export default function PhotoRepairPage({
       <ServiceBlock kind="quality"><QualitySection id="photo-quality" content={qualityContent} /></ServiceBlock>
       <ServiceBlock kind="photoDecision"><RepairDecisionSection id="photo-decision" content={{ ...copy.decision, ...headings.decision }} /></ServiceBlock>
       <FullLocations id="photo-locations" locale={locale} title={copy.locations.titleMain + copy.locations.titleAccent} subtitle={copy.locations.subtitle} locations={siteSettings?.locations || []} pinPositions={siteSettings?.pinPositions || {}} defaultHours={siteSettings?.hours || []} />
+      <ParcelDelivery id="photo-delivery" locale={locale} />
       <RepairProcess id="photo-repair-steps" locale={locale} variant="photo" content={processContent} backgroundImage="/images/hands-closeup.png" />
       <ServiceBlock kind="guide"><Guide id="photo-guide" locale={locale} variant="photo" content={guideContent} /></ServiceBlock>
       <ServiceBlock kind="faq"><Faq id="photo-faq" title={faqTitle || copy.faqTitle} items={faqItems} /></ServiceBlock>

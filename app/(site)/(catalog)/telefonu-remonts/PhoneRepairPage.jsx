@@ -1,4 +1,5 @@
 import HubLocations from '@/_components/sections/catalog-hub/HubLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts';
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import CatalogHero from '@/_components/sections/catalog-hub/CatalogHero';
@@ -122,6 +123,8 @@ export default function PhoneRepairPage({
       )}
 
       <HubLocations id="phone-locations" locale={locale} />
+
+      <ParcelDelivery id="phone-delivery" locale={locale} />
 
       {page.sections?.hasFaq && faqItems.length > 0 && (
         <div data-service-section="faq" className={skin.block}>
