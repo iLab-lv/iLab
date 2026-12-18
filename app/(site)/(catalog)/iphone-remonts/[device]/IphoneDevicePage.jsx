@@ -1,4 +1,5 @@
 import QuickContactsSection from '@/_components/sections/quick-contacts/QuickContactsSection';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import ModelHero from '@/_components/sections/device-detail/ModelHero';
 import ModelServices from '@/_components/sections/device-detail/ModelServices';
 import QuickFacts from '@/_components/sections/quick-facts/QuickFacts';
@@ -120,6 +121,13 @@ export default function IphoneDevicePage({
       )}
 
       <QuickContactsSection locale={locale} id="iphone-locations" />
+
+      <ParcelDelivery
+        id="iphone-model-delivery"
+        locale={locale}
+        variant="compact"
+        deviceName={deviceName}
+      />
 
       <div className={`${skin.block} ${skin.closing}`}><FinalCta locale={locale} variant="iphone" /></div>
     </div>

@@ -24,6 +24,10 @@ const PierakstiesPanel = dynamic(() => import('../panels/PierakstiesPanel'), {
   ssr: false,
 });
 
+const DeliveryPanel = dynamic(() => import('../panels/DeliveryPanel'), {
+  ssr: false,
+});
+
 function DialogsProvider({
   children,
   bookHref = '/pieraksties',
@@ -88,6 +92,7 @@ function DialogsProvider({
   const locatorOpen = modalOpen && activePane === 'locator';
   const contactOpen = modalOpen && activePane === 'sazinaties';
   const bookOpen = modalOpen && activePane === 'book';
+  const deliveryOpen = modalOpen && activePane === 'delivery';
 
   const openLocator = (openerEl) => {
     rememberOpener(openerEl);
@@ -129,6 +134,20 @@ function DialogsProvider({
     if (activePane === 'book') setModalOpen(false);
   };
 
+  const openDelivery = (openerEl, initialValues) => {
+    rememberOpener(openerEl);
+    if (serviceRedesign ? !deliveryOpen : initialValues) {
+      const values = serviceRedesign ? mergeBookingValues(pageActions.booking, initialValues) : initialValues;
+      setBookingContext((current) => ({ values, version: current.version + 1 }));
+    }
+    setActivePane('delivery');
+    setModalOpen(true);
+  };
+
+  const closeDelivery = () => {
+    if (activePane === 'delivery') setModalOpen(false);
+  };
+
   const openContactsFor = (locId, openerEl) => {
     if (serviceRedesign) rememberOpener(openerEl);
     else lastOpenerRef.current = openerEl || lastOpenerRef.current;
@@ -157,7 +176,11 @@ function DialogsProvider({
           ? resolvedLocale === 'ru'
             ? 'Записаться на ремонт'
             : 'Pieraksties uz remontu'
-          : '';
+          : activePane === 'delivery'
+            ? resolvedLocale === 'ru'
+              ? 'Заявка с доставкой'
+              : 'Pieteikt ar piegādi'
+            : '';
 
   const renderPane = (key) => {
     switch (key) {
@@ -194,6 +217,17 @@ function DialogsProvider({
           />
         );
 
+      case 'delivery':
+        return (
+          <DeliveryPanel
+            key={bookingContext.version}
+            initialValues={bookingContext.values}
+            locale={resolvedLocale}
+            locations={locations}
+            onClose={onClose}
+          />
+        );
+
       default:
         return null;
     }
@@ -214,6 +248,7 @@ function DialogsProvider({
     locatorOpen,
     contactOpen,
     bookOpen,
+    deliveryOpen,
     selectedLocId,
 
     openLocator,
@@ -224,6 +259,9 @@ function DialogsProvider({
 
     openBook,
     closeBook,
+
+    openDelivery,
+    closeDelivery,
 
     openContactsFor,
     setSelectedLocId,

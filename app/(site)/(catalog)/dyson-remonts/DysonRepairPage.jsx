@@ -1,6 +1,7 @@
 import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts';
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import HubLocations from '@/_components/sections/catalog-hub/HubLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import Services from '@/_components/sections/popular-repairs/RepairServices';
 import Process from '@/app/_components/sections/process/Process';
 import Faq from '@/_components/sections/faq/ServiceFaq';
@@ -288,6 +289,8 @@ export default function DysonRepairPage({
       )}
 
       <HubLocations locale={locale} />
+
+      <ParcelDelivery id="dyson-delivery" locale={locale} />
 
       {hasVisibleFaq && (
         <ServiceBlock kind="faq"><section className={s.section} aria-labelledby="dyson-faq-h2">

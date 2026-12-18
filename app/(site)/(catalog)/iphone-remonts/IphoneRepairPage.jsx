@@ -9,6 +9,7 @@ import Guide from '@/_components/sections/guide/Guide';
 import FinalCta from '@/_components/sections/catalog-hub/HubFinalCta';
 import IphoneExpertNotes from '@/_components/page-sections/iphone-remonts/expert-notes/IphoneExpertNotes';
 import IphoneLocationsSection from '@/_components/sections/catalog-hub/HubLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import IphoneProblemAnswers from '@/_components/page-sections/iphone-remonts/problem-answers/IphoneProblemAnswers';
 import IphoneQualitySection from '@/_components/page-sections/iphone-remonts/quality/IphoneQualitySection';
 import IphoneRepairDecisionSection from '@/_components/page-sections/iphone-remonts/repair-decision/IphoneRepairDecisionSection';
@@ -123,6 +124,8 @@ export default function IphoneRepairPage({
       <div className={`${skin.block} ${skin.quality}`}><IphoneQualitySection locale={locale} /></div>
 
       <IphoneLocationsSection locale={locale} />
+
+      <ParcelDelivery id="iphone-delivery" locale={locale} />
 
       <div className={`${skin.block} ${skin.decision}`}><IphoneRepairDecisionSection locale={locale} /></div>
 

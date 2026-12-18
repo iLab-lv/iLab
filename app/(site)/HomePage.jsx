@@ -2,6 +2,7 @@ import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts'
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import QuickContacts from '@/_components/sections/quick-contacts/QuickContacts';
 import FullLocations from '@/_components/sections/full-locations/FullLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
 import { SOCIALS } from '@/data/site.config';
@@ -106,6 +107,7 @@ export default function HomePage({ locale = 'lv', reviewsSummary, siteSettings, 
 
     <MetricsWhy {...getMetricsWhyContent(locale)} />
     <FullLocations id="locations" title={t.branches} subtitle={t.locationsLead} locale={locale} locations={locations} pinPositions={siteSettings?.pinPositions || {}} defaultHours={siteSettings?.hours || []} />
+    <ParcelDelivery id="home-delivery" locale={locale} />
     <ServiceFaq id="buj" limit={6} items={faqItems} title={faqTitle} href={r.faq} linkLabel={t.faqAll} />
     <section className={s.finalCta} id="home-help"><div className={s.finalCtaGrid}><div><h2><SignatureText text={t.cta} level="section" parts={locale === 'ru' ? ['Нужна помощь? Отвечаем ', { accent: 'в тот же день.' }] : ['Vajadzīga palīdzība? Atbildam ', { accent: 'tajā pašā dienā.' }]} /></h2><p>{t.ctaCopy}</p></div><div className={s.actions} data-stagger><Button glow href={r.contact}>{t.contact}</Button><HomeBookingButton variant="text" className={s.textAction}>{t.book}</HomeBookingButton></div></div></section>
   </div>;

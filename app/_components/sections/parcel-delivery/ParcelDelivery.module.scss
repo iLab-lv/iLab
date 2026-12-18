@@ -1,0 +1,228 @@
+.host {
+  width: 100%;
+  min-width: 0;
+}
+
+.section {
+  width: 100%;
+  padding-block: clamp(80px, 9vw, 128px);
+  border-top: 1px solid var(--service-hairline, #1d262d);
+  background: var(--service-paper, #080b0e);
+  color: var(--service-ink, #f2f5f7);
+  font-family: var(--service-font, inherit);
+}
+
+.section .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 96px);
+  align-items: start;
+  width: 100%;
+  max-width: var(--service-container, 1440px);
+  margin-inline: auto;
+  padding-inline: var(--service-margin, clamp(20px, 4vw, 64px));
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--service-ink-2, #a8b5be);
+  font-family: var(--service-mono, monospace);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  max-width: 15ch;
+  color: var(--service-ink, #f2f5f7);
+  font: 500 clamp(36px, 4.4vw, 62px) / 1.04 var(--service-font, inherit);
+  letter-spacing: -0.045em;
+}
+
+.promise {
+  margin: 20px 0 0;
+  color: var(--service-signal, #47c6e2);
+  font: 500 clamp(21px, 2.2vw, 28px) / 1.28 var(--service-font, inherit);
+  letter-spacing: -0.025em;
+}
+
+.text {
+  margin: 24px 0 0;
+  max-width: 50ch;
+  color: var(--service-ink-2, #a8b5be);
+  font-size: var(--service-body-size, 17px);
+  line-height: 1.6;
+}
+
+.note {
+  margin: 16px 0 0;
+  max-width: 48ch;
+  color: var(--service-ink-2, #a8b5be);
+  font-size: var(--service-body-size, 17px);
+  line-height: 1.6;
+}
+
+.ctaWrap {
+  margin-top: 32px;
+}
+
+.details {
+  min-width: 0;
+}
+
+.partners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-bottom: 28px;
+}
+
+.partnerTile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 88px;
+  padding: 18px 16px;
+  background: #f1f4f5;
+  border: 1px solid var(--service-hairline, #1d262d);
+  border-radius: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 132px;
+    height: 36px;
+    object-fit: contain;
+  }
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--service-hairline, #1d262d);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--service-hairline, #1d262d);
+}
+
+.stepIndex {
+  padding-top: 4px;
+  color: var(--service-signal, #47c6e2);
+  font-family: var(--service-mono, monospace);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepBody {
+  min-width: 0;
+
+  h3 {
+    margin: 0;
+    color: var(--service-ink, #f2f5f7);
+    font: 500 22px / 1.25 var(--service-font, inherit);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 10px 0 0;
+    color: var(--service-ink-2, #a8b5be);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+/* Compact 1-row band for programmatic model pages (prevents boilerplate bloat) */
+.section.compact {
+  padding-block: clamp(44px, 5vw, 64px);
+  background: var(--service-paper-2, #0d1216);
+}
+
+.section.compact .inner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.compactCopy {
+  min-width: 0;
+}
+
+.compactTitle {
+  margin: 0;
+  color: var(--service-ink, #f2f5f7);
+  font: 500 clamp(24px, 2.6vw, 34px) / 1.15 var(--service-font, inherit);
+  letter-spacing: -0.03em;
+}
+
+.compactText {
+  margin: 10px 0 0;
+  max-width: 64ch;
+  color: var(--service-ink-2, #a8b5be);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.compactAction {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 1023px) {
+  .section .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .section.compact .inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .title {
+    font-size: clamp(32px, 9.2vw, 44px);
+  }
+
+  .promise {
+    font-size: clamp(19px, 5.2vw, 24px);
+  }
+
+  .partnerTile {
+    min-height: 76px;
+    padding: 14px 12px;
+  }
+
+  .step {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 20px;
+  }
+
+  .stepBody h3 {
+    font-size: 20px;
+  }
+}

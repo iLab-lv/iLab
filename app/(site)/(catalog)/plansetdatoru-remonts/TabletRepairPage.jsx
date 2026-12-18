@@ -1,4 +1,5 @@
 import HubLocations from '@/_components/sections/catalog-hub/HubLocations';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts';
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import CatalogHero from '@/_components/sections/catalog-hub/CatalogHero';
@@ -444,6 +445,8 @@ export default function TabletRepairPage({
       )}
 
       <HubLocations id="tablet-locations" locale={locale} />
+
+      <ParcelDelivery id="tablet-delivery" locale={locale} />
 
       {hasVisibleFaq && (
         <div data-service-section="faq" className={skin.block}>

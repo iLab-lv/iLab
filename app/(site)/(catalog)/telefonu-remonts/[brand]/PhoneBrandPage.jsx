@@ -1,4 +1,5 @@
 import QuickContactsSection from '@/_components/sections/quick-contacts/QuickContactsSection';
+import ParcelDelivery from '@/_components/sections/parcel-delivery/ParcelDelivery';
 import QuickTrustFacts from '@/_components/sections/quick-facts/QuickTrustFacts';
 import { getQuickTrustFacts } from '@/_components/sections/quick-facts/quickTrustFacts.content';
 import { dedupeAndSort } from '@/app/(site)/components/device-grid/deviceGrid.groups';
@@ -143,6 +144,8 @@ export default function PhoneBrandPage({
       )}
 
       <QuickContactsSection locale={locale} />
+
+      <ParcelDelivery id="brand-delivery" locale={locale} />
 
       {page.sections?.hasConvertBand && (
         <div className={`${skin.block} ${skin.closing} ${skin.genericClosing}`}><section>
