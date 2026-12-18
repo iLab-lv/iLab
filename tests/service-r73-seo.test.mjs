@@ -101,7 +101,10 @@ test('global entities use the canonical origin even when company settings retain
   assert.ok(ids.includes('https://ilab.lv#website'));
   assert.ok(ids.includes('https://ilab.lv#domina'));
   assert.ok(ids.every((id) => id.startsWith('https://ilab.lv#')));
-  assert.equal(graph.find((entity) => entity['@id'].endsWith('#domina'))['@type'], 'LocalBusiness');
+  assert.deepEqual(
+    graph.find((entity) => entity['@id'].endsWith('#domina'))['@type'],
+    ['ElectronicsStore', 'MobilePhoneRepair']
+  );
 });
 
 test('root robots advertises only the Service sitemap while Shop is gated and preserves exclusions', async () => {

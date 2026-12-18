@@ -307,7 +307,10 @@
 .finalCta :focus-visible { outline: 2px solid var(--service-signal); outline-offset: 4px; }
 .block.genericClosing > section > section > div > div { align-items: flex-start; gap: 12px; }
 .block.genericClosing a:first-child { display: inline-flex; min-height: 52px; padding: 0 24px; border: 1px solid var(--service-signal); color: var(--service-on-signal); background: var(--service-signal); text-decoration: none; }
-.block.genericClosing a:last-child:not(:first-child) { display: inline-flex; min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; }
+.block.genericClosing a:first-child:hover, .block.genericClosing a:first-child:focus-visible { border-color: var(--service-signal-2); background: var(--service-signal-2); color: var(--service-on-signal); }
+.block.genericClosing a:last-child:not(:first-child) { display: inline-flex; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--service-ink); box-shadow: none; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--service-hairline); }
+.block.genericClosing a:last-child:not(:first-child)::after { display: none; }
+.block.genericClosing a:last-child:not(:first-child):hover, .block.genericClosing a:last-child:not(:first-child):focus-visible { background: transparent; border-color: transparent; box-shadow: none; color: var(--service-signal); text-decoration: underline; text-decoration-color: var(--service-signal); }
 
 @media (min-width: 1024px) {
   .hubLocations > div:last-child { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }

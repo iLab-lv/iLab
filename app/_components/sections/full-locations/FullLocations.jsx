@@ -1,15 +1,16 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
+import Link from 'next/link';
 import ContactActions, { ContactDirections } from '../contact-actions/ContactActions';
 import useLocationClock from './useLocationClock';
-import { getAvailability, locationLinks } from './locationState';
+import { getAvailability, getBranchPath, locationLinks } from './locationState';
 import { getFullLocationsContent, getLocationPhoto } from './fullLocations.content';
 import s from './FullLocations.module.scss';
 
 export default function FullLocations({
   id = 'locations', locale = 'lv', title, subtitle, headingId,
-  locations = [], defaultHours = [],
+  locations = [], defaultHours = [], hideBranchLink = false,
 }) {
   const [selectedId, setSelectedId] = useState(locations[0]?.id);
   const now = useLocationClock();
@@ -29,10 +30,15 @@ export default function FullLocations({
   }, [id, locations]);
   const selected = locations.find(location => location.id === selectedId) || locations[0];
   if (!selected) return null;
+  const isSingle = locations.length === 1;
   const t = getFullLocationsContent(locale);
   const photo = getLocationPhoto(selected.id, locale);
   const state = getAvailability(selected, defaultHours, now, locale);
   const links = locationLinks(selected);
+  const branchPath = hideBranchLink ? null : getBranchPath(selected.id, locale);
+  const branchLinkLabel = locale === 'ru'
+    ? `Подробнее о филиале ${selected.label}`
+    : `Vairāk par filiāli ${selected.label}`;
   const weekdays = locale === 'ru'
     ? ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье']
     : ['Pirmdiena', 'Otrdiena', 'Trešdiena', 'Ceturtdiena', 'Piektdiena', 'Sestdiena', 'Svētdiena'];
@@ -48,22 +54,33 @@ export default function FullLocations({
     tabs.current[next]?.focus();
   };
 
-  return <section id={id} data-full-locations className={s.section} aria-labelledby={headingId || id + '-title'}>
+  return <section id={id} data-full-locations data-single-location={isSingle ? 'true' : undefined} className={s.section} aria-labelledby={headingId || id + '-title'}>
     <header className={s.heading}>
       <h2 id={headingId || id + '-title'}>{title || t.title}</h2>
       {subtitle && <p>{subtitle}</p>}
     </header>
     <div className={s.grid}>
       <div className={s.panel}>
-        <div className={s.tabs} role="tablist" aria-label={t.select} onKeyDown={onTabKeyDown}>
-          {locations.map((location, index) => <button key={location.id} type="button"
-            ref={element => { tabs.current[index] = element; }}
-            id={tabId(index)} role="tab" aria-selected={location.id === selected.id}
-            aria-controls={panelId} tabIndex={location.id === selected.id ? 0 : -1}
-            className={location.id === selected.id ? s.selected : ''}
-            onClick={() => setSelectedId(location.id)}>{location.label}</button>)}
-        </div>
-        <div id={panelId} role="tabpanel" aria-labelledby={tabId(selectedIndex)} className={s.details}>
+        {isSingle ? (
+          <div className={s.singleHeader}>
+            <h3>{selected.label}</h3>
+            {typeof selected.geo?.lat === 'number' && typeof selected.geo?.lng === 'number' && (
+              <span className={s.coords}>
+                {selected.geo.lat.toFixed(4)}° N · {selected.geo.lng.toFixed(4)}° E
+              </span>
+            )}
+          </div>
+        ) : (
+          <div className={s.tabs} role="tablist" aria-label={t.select} onKeyDown={onTabKeyDown}>
+            {locations.map((location, index) => <button key={location.id} type="button"
+              ref={element => { tabs.current[index] = element; }}
+              id={tabId(index)} role="tab" aria-selected={location.id === selected.id}
+              aria-controls={panelId} tabIndex={location.id === selected.id ? 0 : -1}
+              className={location.id === selected.id ? s.selected : ''}
+              onClick={() => setSelectedId(location.id)}>{location.label}</button>)}
+          </div>
+        )}
+        <div id={panelId} role={isSingle ? undefined : 'tabpanel'} aria-labelledby={isSingle ? undefined : tabId(selectedIndex)} className={s.details}>
           <div className={s.address}>
             <address>{selected.address}</address>
             {selected.email && <a className={s.email} href={'mailto:' + selected.email}>{selected.email}</a>}
@@ -89,6 +106,13 @@ export default function FullLocations({
           <div className={s.support}>
             {selected.specialNotice && <p>{selected.specialNotice}</p>}
             <p>{t.parking}</p>
+            {branchPath && (
+              <p className={s.branchPageRow}>
+                <Link className={s.branchPageLink} href={branchPath} data-branch-page-link={selected.id}>
+                  {branchLinkLabel} <span aria-hidden="true">→</span>
+                </Link>
+              </p>
+            )}
           </div>
         </div>
       </div>

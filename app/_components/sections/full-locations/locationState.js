@@ -98,3 +98,14 @@ export function locationLinks(location) {
     maps: location.maps || location.mapUrl
   };
 }
+
+const BRANCH_ROUTE_SLUGS = {
+  domina: 'domina-shopping',
+  spice: 'spice-life',
+};
+
+export function getBranchPath(locationId, locale = 'lv') {
+  const slug = BRANCH_ROUTE_SLUGS[locationId];
+  if (!slug) return null;
+  return locale === 'ru' ? `/ru/${slug}` : `/${slug}`;
+}

@@ -42,8 +42,23 @@ export const PIN_POSITIONS = {
 export const LOCATIONS = [
   {
     id: 'domina',
-    label: 'Domina Shopping',
+    label: 'T/C Domina Shopping',
+    url: '/domina-shopping',
     address: 'Ieriķu iela 3, Rīga, LV-1084',
+    streetAddress: 'Ieriķu iela 3, T/C Domina Shopping',
+    postalCode: 'LV-1084',
+    city: 'Rīga',
+    country: 'LV',
+    geo: {
+      lat: 56.96644,
+      lng: 24.16281,
+    },
+    image: '/images/locations/ilab-domina-shopping-remonta-serviss-riga.webp',
+    containedInPlace: {
+      '@type': 'ShoppingCenter',
+      name: 'T/C Domina Shopping',
+      url: 'https://www.domina-shopping.lv/',
+    },
     tel: '+371 23370088',
     telLink: 'tel:+37123370088',
     email: 'info@ilab.lv',
@@ -57,7 +72,6 @@ export const LOCATIONS = [
       'https://www.google.com/maps/dir/?api=1&destination=iLab+Domina&destination_place_id=ChIJPdbptEPP7kYRsN9Te_ffHcg',
 
     // Working hours - UNIQUE for this location
-    // TODO: adjust to real Domina schedule if it differs.
     hours: [
       { day: 'P',  opens: '10:00', closes: '21:00' },
       { day: 'O',  opens: '10:00', closes: '21:00' },
@@ -74,8 +88,23 @@ export const LOCATIONS = [
   },
   {
     id: 'spice',
-    label: 'Spice Life',
+    label: 'T/C Spice Life',
+    url: '/spice-life',
     address: 'Jaunmoku iela 13, Rīga, LV-1046',
+    streetAddress: 'Jaunmoku iela 13, T/C Spice Life',
+    postalCode: 'LV-1046',
+    city: 'Rīga',
+    country: 'LV',
+    geo: {
+      lat: 56.93125,
+      lng: 24.03929,
+    },
+    image: '/images/locations/ilab-spice-home-remonta-serviss-riga.webp',
+    containedInPlace: {
+      '@type': 'ShoppingCenter',
+      name: 'T/C Spice Life',
+      url: 'https://www.spice.lv/',
+    },
     tel: '+371 20887787',
     telLink: 'tel:+37120887787',
     email: 'ilab.spice@gmail.com',
@@ -89,7 +118,6 @@ export const LOCATIONS = [
       'https://www.google.com/maps/dir/?api=1&destination=iLab+Spice&destination_place_id=ChIJ-44HHgDR7kYRDtqN_4qtGn0',
 
     // Working hours - UNIQUE for this location
-    // TODO: adjust to real Spice Home schedule if it differs.
     hours: [
       { day: 'P',  opens: '10:00', closes: '21:00' },
       { day: 'O',  opens: '10:00', closes: '21:00' },

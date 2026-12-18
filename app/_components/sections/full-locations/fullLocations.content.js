@@ -8,8 +8,8 @@ const locationPhotos = {
   },
   spice: {
     name: 'ilab-spice-home-remonta-serviss-riga', width: 1159, height: 1358, position: '50% 5%',
-    lv: 'iLab remonta servisa pieņemšanas zona t/c Spice Home, Rīgā',
-    ru: 'Зона приёма ремонтного сервиса iLab в Spice Home, Рига',
+    lv: 'iLab remonta servisa pieņemšanas zona t/c Spice Life, Rīgā',
+    ru: 'Зона приёма ремонтного сервиса iLab в Spice Life, Рига',
   },
 };
 

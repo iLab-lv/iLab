@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SOCIALS } from '@/data/site.config';
+import { getBranchPath } from '@/_components/sections/full-locations/locationState';
 import styles from './Footer.module.scss';
 import { getFooterContent } from './footer.i18n';
 
@@ -29,14 +30,21 @@ export default function Footer({ locale = 'lv', siteSettings }) {
         <div className={styles.grid}>
           <section className={styles.column} aria-label={content.locationsLabel}>
             <p className={styles.label}>{content.locationsLabel}</p>
-            {locations.map((location) => (
-              <address key={location.id || location.label}>
-                <strong>{location.label}</strong><br />{location.address}<br />
-                {location.tel && <a href={location.telLink || `tel:${location.tel}`}>{location.tel}</a>}
-                {location.tel && location.email && ' · '}
-                {location.email && <a href={`mailto:${location.email}`}>{location.email}</a>}
-              </address>
-            ))}
+            {locations.map((location) => {
+              const branchPath = getBranchPath(location.id, locale);
+              return (
+                <address key={location.id || location.label}>
+                  {branchPath ? (
+                    <Link href={branchPath}><strong>{location.label}</strong></Link>
+                  ) : (
+                    <strong>{location.label}</strong>
+                  )}<br />{location.address}<br />
+                  {location.tel && <a href={location.telLink || `tel:${location.tel}`}>{location.tel}</a>}
+                  {location.tel && location.email && ' · '}
+                  {location.email && <a href={`mailto:${location.email}`}>{location.email}</a>}
+                </address>
+              );
+            })}
           </section>
           {[content.services, content.useful].map((group) => (
             <nav className={styles.column} aria-label={group.label} key={group.label}>
