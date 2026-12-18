@@ -104,9 +104,9 @@ test('global entities use the canonical origin even when company settings retain
   assert.equal(graph.find((entity) => entity['@id'].endsWith('#domina'))['@type'], 'LocalBusiness');
 });
 
-test('root robots advertises Service and verified public Shop sitemap and preserves exclusions', async () => {
+test('root robots advertises only the Service sitemap while Shop is gated and preserves exclusions', async () => {
   const { default: robots } = await load('app/robots.js');
   const result = robots();
-  assert.deepEqual(result.sitemap, ['https://ilab.lv/sitemap.xml', 'https://ilab.lv/shop/sitemap.xml']);
+  assert.deepEqual(result.sitemap, ['https://ilab.lv/sitemap.xml']);
   assert.deepEqual(result.rules, [{ userAgent: '*', allow: '/', disallow: ['/api/', '/admin', '/ads/'] }]);
 });
