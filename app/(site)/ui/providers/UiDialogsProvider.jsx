@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import dynamic from 'next/dynamic';
 
 import FullscreenPanel from '../panels/FullscreenPanel';
-import { getNavLocaleFromPathname } from '../navbar/navigation.helpers';
+import { getNavLocaleFromPathname, normalizePathname } from '../navbar/navigation.helpers';
 import { getCtaMainContent } from '../cta-main/ctaMainContent';
 import { getPageCtaActions, mergeBookingValues } from '@/lib/navigation/pageCtaContext';
 
@@ -34,7 +34,7 @@ function DialogsProvider({
   pageCtaCatalog,
   searchParams,
 }) {
-  const pathname = usePathname() || '/';
+  const pathname = normalizePathname(usePathname() || '/');
   const pageActions = getPageCtaActions(pathname, searchParams, pageCtaCatalog,
     getCtaMainContent(getNavLocaleFromPathname(pathname)).prices.href);
 

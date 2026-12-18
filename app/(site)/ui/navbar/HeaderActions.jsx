@@ -10,6 +10,7 @@ import LocationPin from '../../components/icons/LocationPin';
 import LanguageSwitcher from '../controls/LanguageSwitcher';
 import { getCtaMainContent } from '../cta-main/ctaMainContent';
 import { useUiDialogs } from '../providers/UiDialogsProvider';
+import { normalizePathname } from './navigation.helpers';
 import s from './NavBar.module.scss';
 
 const MobileNavDrawer = dynamic(() => import('./MobileNavDrawer'), {
@@ -29,7 +30,7 @@ export default function HeaderActions({
   showShopSwitch = true,
 }) {
   const hookPathname = usePathname();
-  const pathname = hookPathname || pathnameProp || '/';
+  const pathname = normalizePathname(hookPathname || pathnameProp || '/');
   const cta = getCtaMainContent(locale);
   const [localMobileOpen, setLocalMobileOpen] = useState(false);
   const menuOpenerRef = useRef(null);

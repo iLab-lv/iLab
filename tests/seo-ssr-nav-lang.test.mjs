@@ -88,7 +88,9 @@ test('LanguageSwitcher renders crawlable <a href> links with hreflang across LV 
 
   const pairs = [
     ['/', '/ru', 'ru', 'RU'],
+    ['/index', '/ru', 'ru', 'RU'],
     ['/ru', '/', 'lv', 'LV'],
+    ['/ru/index', '/', 'lv', 'LV'],
     ['/iphone-remonts', '/ru/remont-iphone', 'ru', 'RU'],
     ['/ru/remont-iphone', '/iphone-remonts', 'lv', 'LV'],
     ['/iphone-remonts/ekrana-maina', '/ru/remont-iphone/zamena-ekrana', 'ru', 'RU'],

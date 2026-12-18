@@ -1,8 +1,17 @@
 import { buildCategoryHref } from '@/lib/routes/routeI18n';
 import { NAVIGATION_CONFIG } from './navigation.config';
 
+export function normalizePathname(pathname = '/') {
+  if (!pathname || pathname === '/') return '/';
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/index') return '/';
+  if (clean === '/ru/index') return '/ru';
+  return clean;
+}
+
 export function getNavLocaleFromPathname(pathname = '/') {
-  return pathname === '/ru' || pathname.startsWith('/ru/') ? 'ru' : 'lv';
+  const normalized = normalizePathname(pathname);
+  return normalized === '/ru' || normalized.startsWith('/ru/') ? 'ru' : 'lv';
 }
 
 function pickLocalizedLabel(label, locale = 'lv') {
@@ -51,6 +60,7 @@ export function hasChildren(item) {
 }
 
 export function isNavItemActive(pathname = '/', href = '/') {
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
+  const normalized = normalizePathname(pathname);
+  if (href === '/') return normalized === '/';
+  return normalized === href || normalized.startsWith(`${href}/`);
 }
